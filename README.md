@@ -304,13 +304,3 @@ tests_test_*.py     # suite de tests
 - L'arbitrage baseline est volontairement conservateur: ~35–40 % des cas partent en `requires_human_review`.
 - Le LLM doit être calibré (Ollama) et est lent (~5 min/décision sur petit modèle).
 
-----------------------------
-API (lit .env)
-set -a && source .env && set +a
-PYTHONPATH= .venv/bin/python -m rac_scms.api --host "$RAC_HOST" --port "$RAC_PORT"
-CLI (même clé via env)
-set -a && source .env && set +a
-PYTHONPATH= .venv/bin/python -m rac_scms.main --historical "$RAC_HISTORICAL" --kb-dir "$RAC_KB_DIR" \
-  --embedding-file "$RAC_EMBEDDING_FILE" --embedding-ids-file "$RAC_EMBEDDING_IDS_FILE" \
-  --use-llm --llm-provider groq --llm-model "$RAC_LLM_MODEL" \
-  --complaint "L'eau de mon robinet a un mauvais goût"
