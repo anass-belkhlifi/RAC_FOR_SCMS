@@ -1,0 +1,16 @@
+[
+  {
+    "id": "k1",
+    "text": "Le service Etat civil traite les actes de naissance, mariage et décès.",
+    "administration": "Commune A",
+    "service": "Etat civil",
+    "complaint_type": "Acte de naissance"
+  },
+  {
+    "id": "k2",
+    "text": "Le service Urbanisme gère les permis de construire.",
+    "administration": "Commune A",
+    "service": "Urbanisme",
+    "complaint_type": "Permis de construire"
+  }
+]

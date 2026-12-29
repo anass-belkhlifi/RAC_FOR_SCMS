@@ -1,0 +1,66 @@
+{
+  "allowed": {
+    "srm": {
+      "Distribution eau": [
+        "qualite_eau",
+        "coupure_eau",
+        "infras_eau",
+        "branch_casse",
+        "eaux_pluviales",
+        "reseau_casse"
+      ],
+      "Distribution elec": [
+        "coupure_elec",
+        "qualite_elec",
+        "infras_elec"
+      ],
+      "Assainissement": [
+        "debouchage",
+        "creation_grille",
+        "manque_reseau_assain",
+        "manque_tampon",
+        "retard_branch_assain",
+        "vidange_fosse"
+      ],
+      "Facturation": [
+        "fact_eau",
+        "fact_elec"
+      ],
+      "Infrastructure": [
+        "affaissement",
+        "refection",
+        "panne_station_relev"
+      ]
+    },
+    "cnss": {
+      "Sante": [
+        "affil_amo",
+        "rembours_soins",
+        "taux_rembours"
+      ],
+      "Prestations familiales": [
+        "alloc_fam"
+      ],
+      "Prestations travail": [
+        "ijdm",
+        "indem_deces"
+      ],
+      "Retraites": [
+        "pension_retard"
+      ]
+    },
+    "oncf": {
+      "Voyage": [
+        "retard_annul",
+        "qualite_serv"
+      ],
+      "Commercial": [
+        "billets_res",
+        "apres_vente"
+      ],
+      "Autres": [
+        "objets_perdus"
+      ]
+    }
+  }
+}

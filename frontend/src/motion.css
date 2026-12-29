@@ -1,0 +1,204 @@
+/* The scene is animated in separate SVG layers. Preserve the RTL transform on the outer SVG. */
+@keyframes arrive {
+  from {
+    transform: translateX(340px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-44px);
+  }
+}
+@keyframes glide {
+  0% {
+    transform: translate(-9px, 0);
+  }
+  48% {
+    transform: translate(14px, -13px);
+  }
+  100% {
+    transform: translate(43px, 4px);
+  }
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0.36;
+    transform: translateX(14px);
+  }
+}
+@keyframes riseSun {
+  from {
+    transform: translateY(45px);
+    opacity: 0.6;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateY(5px);
+    opacity: 0.5;
+  }
+}
+@keyframes progress {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #205cec2b;
+  }
+  70% {
+    box-shadow: 0 0 0 7px #205cec00;
+  }
+}
+.train {
+  animation: arrive 1.65s cubic-bezier(0.15, 0.63, 0.25, 1) both;
+}
+.clouds {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.gulls {
+  animation: glide 8s ease-in-out infinite alternate;
+}
+.ripples {
+  animation: glimmer 3.7s ease-in-out infinite alternate;
+}
+.sunrise {
+  animation: riseSun 1.4s ease-out both;
+}
+.illustration[data-paused='true'] .scene * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy > :is(div, h1, p, button),
+  .partner,
+  .auth form,
+  .details > .card,
+  .guideStep,
+  dialog[open],
+  .compose,
+  .fields,
+  .views,
+  .stats,
+  .table,
+  nav.open,
+  .log article,
+  details[open] p {
+    animation: lift 0.32s ease-out backwards;
+  }
+  .copy h1,
+  .partner:nth-child(2),
+  .guideStep:nth-child(3) {
+    animation-delay: 0.06s;
+  }
+  .copy p,
+  .partner:nth-child(3),
+  .guideStep:nth-child(4) {
+    animation-delay: 0.12s;
+  }
+  .copy .actions {
+    animation-delay: 0.18s;
+  }
+  .copy .learn {
+    animation-delay: 0.24s;
+  }
+  .copy em path {
+    stroke-dasharray: 1;
+    animation: draw 0.6s 0.3s ease-out both;
+  }
+  dialog[open]::backdrop,
+  .row,
+  .caseRow,
+  .badge,
+  .reference span {
+    animation: appear 0.25s ease-out;
+  }
+  .stats strong,
+  .view strong,
+  .done span {
+    animation: roll 0.26s ease-out;
+  }
+  .confidence circle + circle {
+    animation: progress 0.8s ease-out;
+  }
+  li.current span,
+  .badge.PENDING::before {
+    animation: pulse 1.8s ease-out 2;
+  }
+  .rotating {
+    animation: spin 0.5s ease-out;
+  }
+  .spin {
+    animation: spin 0.8s linear infinite;
+  }
+  .skeleton div {
+    animation: shimmer 1.6s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .illustration[data-paused='true'] .scene * {
+    animation: none;
+  }
+  .btn:hover:not(:disabled),
+  .stats .card:hover,
+  .view:hover,
+  .partner:hover,
+  .partner:hover .icon svg,
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
+  .partner:hover .arrow,
+  .row:hover .dir,
+  .caseRow:hover .dir {
+    translate: none;
+  }
+}
