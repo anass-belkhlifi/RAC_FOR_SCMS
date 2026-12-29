@@ -14,8 +14,7 @@ import './motion.css'
 function Brand() {
   return (
     <a className="brand" href="#home" dir="ltr">
-      <img src="/symbol.svg" alt="" />
-      RAC
+      <img src="/chik.svg" width="203" height="48" alt="Chik.ma" />
     </a>
   )
 }
@@ -30,7 +29,7 @@ function App() {
   useLayoutEffect(() => {
     document.documentElement.lang = ar ? 'ar' : 'fr'
     document.documentElement.dir = ar ? 'rtl' : 'ltr'
-    document.title = ar ? 'RAC · بوابة الشكايات' : 'RAC · Portail des réclamations'
+    document.title = ar ? 'Chik.ma · بوابة الشكايات' : 'Chik.ma · Portail des réclamations'
     localStorage.setItem('lang', ar ? 'ar' : 'fr')
   }, [ar])
   useEffect(() => {
@@ -166,7 +165,9 @@ function App() {
       )}
       <footer>
         <div className="wrap">
-          <span>RAC · {t('Portail des réclamations', 'بوابة الشكايات')}</span>
+          <span>
+            <bdi dir="ltr">Chik.ma</bdi> · {t('Portail des réclamations', 'بوابة الشكايات')}
+          </span>
           <a href="#help">
             <HelpCircle />
             {t('Besoin d’aide ?', 'تحتاج للمساعدة؟')}

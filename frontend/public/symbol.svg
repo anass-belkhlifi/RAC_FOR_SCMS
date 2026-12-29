@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#205cec" d="M24 0l7 7h10v10l7 7-7 7v10H31l-7 7-7-7H7V31l-7-7 7-7V7h10z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M34 23a10 10 0 0 1-10 10h-9l1-5a10 10 0 1 1 18-5ZM20 23l3 3 5-6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="name">
+  <title id="name">Chik.ma</title>
+  <path fill="#215beb" d="M36 6.5a21.5 21.5 0 0 0-31 28L2.5 44a1.65 1.65 0 0 0 2 2l10.3-2.8A21.5 21.5 0 0 0 45 22l-9.4 9.4A13.5 13.5 0 1 1 30.2 12.3Z"/>
+  <path fill="none" stroke="#00b398" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="m18 22 6.5 6.5L43 10"/>
+</svg>

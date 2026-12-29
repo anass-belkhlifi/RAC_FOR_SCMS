@@ -1,3 +1,4 @@
+import { selectedAgency, logos } from './agencies'
 import { useRef, useLayoutEffect, useState, useContext, type FormEvent } from 'react'
 import { Check, ArrowRight, Send, LoaderCircle } from 'lucide-react'
 import { api, type Dossier } from './api'
@@ -35,7 +36,7 @@ export function NewComplaint({ partner }: { partner?: string }) {
       setBusy(false)
     }
   }
-  const info = partner && ['SRM', 'ONCF', 'CNSS'].includes(partner) ? partner : null
+  const info = selectedAgency(partner)
   return (
     <form onSubmit={submit} className="card stack compose">
       <div className="steps" data-confirm={confirm}>
@@ -52,13 +53,27 @@ export function NewComplaint({ partner }: { partner?: string }) {
       <h2 tabIndex={-1} ref={heading} className="formTitle">
         {confirm ? t('Vérifiez votre demande', 'راجع طلبك') : t('Décrivez votre problème', 'صف المشكلة')}
       </h2>
-      <p>
-        {t(
-          'Le service compétent sera identifié à partir de votre description.',
-          'سيتم تحديد المصلحة المختصة بناء على وصفك.',
-        )}
-        {info && ' ' + t('Précisez si votre demande concerne ', 'اذكر إن كان طلبك يخص ') + info + '.'}
-      </p>
+      {info ? (
+        <div className="agencyHint">
+          <img src={logos[info]} alt="" />
+          <div>
+            <strong dir="ltr">{info}</strong>
+            <p>
+              {t(
+                'Précisez dans votre description ce qui concerne cet organisme. Le portail identifiera le service compétent.',
+                'وضّح في وصف الشكاية ما يتعلق بهذه المؤسسة لتحديد المصلحة المختصة.',
+              )}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p>
+          {t(
+            'Le service compétent sera identifié à partir de votre description.',
+            'سيتم تحديد المصلحة المختصة بناء على وصفك.',
+          )}
+        </p>
+      )}
       <div className="fields" key={String(confirm)}>
         {(['subject', 'city', 'description'] as const).map((key, i) => {
           const props = {

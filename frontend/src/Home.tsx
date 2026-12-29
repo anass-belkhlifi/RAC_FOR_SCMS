@@ -1,21 +1,17 @@
-import Skyline from './Skyline'
-import { useContext, useRef, useState, useEffect } from 'react'
+import Skyline, { type Agency } from './Skyline'
+import './home.css'
+import { logos } from './agencies'
+import { useContext, useRef } from 'react'
 import {
   ChevronDown,
-  Pause,
-  Play,
+  CirclePlay,
   FilePenLine,
   Route,
   ListChecks,
   X,
-  CircleHelp,
   ChevronRight,
   Search,
-  ShieldCheck,
-  TrainFront,
-  Waves,
   ArrowUpRight,
-  Plus,
   Inbox,
 } from 'lucide-react'
 import { Lang } from './common'
@@ -23,28 +19,22 @@ import { Lang } from './common'
 export function Home({ reviewer }: { reviewer: boolean }) {
   const t = useContext(Lang)
   const guide = useRef<HTMLDialogElement>(null)
-  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const preference = matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setPaused(preference.matches)
-    preference.addEventListener('change', update)
-    return () => preference.removeEventListener('change', update)
-  }, [])
-  const partners = [
+  const agencyLink = (name: Agency['name']) => (reviewer ? '#dashboard' : '#new/' + name)
+  const partners: Agency[] = [
     {
       name: 'SRM',
+      href: agencyLink('SRM'),
       text: t('Eau, électricité et assainissement', 'الماء والكهرباء والتطهير'),
-      Icon: Waves,
     },
     {
       name: 'ONCF',
+      href: agencyLink('ONCF'),
       text: t('Transport ferroviaire et billetterie', 'النقل السككي والتذاكر'),
-      Icon: TrainFront,
     },
     {
       name: 'CNSS',
+      href: agencyLink('CNSS'),
       text: t('Sécurité sociale et prestations', 'الضمان الاجتماعي والتعويضات'),
-      Icon: ShieldCheck,
     },
   ]
   return (
@@ -62,32 +52,17 @@ export function Home({ reviewer }: { reviewer: boolean }) {
                   strokeWidth="1.3"
                 />
               </svg>
-              {t('Royaume du Maroc', 'المملكة المغربية')}
+              {t('Portail citoyen du Maroc', 'بوابة المواطن بالمغرب')}
             </div>
             <h1>
               {t('Vos réclamations,', 'شكاياتكم،')}
               <br />
-              <span>
-                {t('en toute ', 'بكل ')}
-                <em>
-                  {t('simplicité.', 'سهولة.')}
-                  <svg viewBox="0 0 245 16" preserveAspectRatio="none" aria-hidden="true">
-                    <path
-                      d="M3 12Q91 -3 241 8"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeWidth="5"
-                      pathLength="1"
-                    />
-                  </svg>
-                </em>
-              </span>
+              <span>{t('en toute simplicité.', 'بكل سهولة.')}</span>
             </h1>
             <p>
               {t(
-                'Déposez et suivez vos réclamations auprès des services publics marocains depuis un seul espace.',
-                'قدّموا وتابعوا شكاياتكم لدى المرافق العمومية المغربية من مكان واحد.',
+                'Déposez votre réclamation et suivez son avancement auprès des services publics marocains.',
+                'قدّموا شكاياتكم وتابعوا تقدّم معالجتها لدى المرافق العمومية المغربية.',
               )}
             </p>
             <div className="actions">
@@ -99,37 +74,23 @@ export function Home({ reviewer }: { reviewer: boolean }) {
               ) : (
                 <>
                   <a className="btn" href="#new">
-                    <Plus />
-                    {t('Nouvelle réclamation', 'تقديم شكاية')}
+                    <FilePenLine />
+                    {t('Déposer une réclamation', 'تقديم شكاية')}
                   </a>
                   <a className="btn soft" href="#dashboard">
                     <Search />
-                    {t('Suivre une réclamation', 'تتبع شكاية')}
+                    {t('Suivre un dossier', 'تتبع ملف')}
                   </a>
                 </>
               )}
             </div>
             <button className="learn" onClick={() => guide.current?.showModal()}>
-              <CircleHelp />
+              <CirclePlay />
               {t('Comment ça marche ?', 'كيف تعمل البوابة؟')}
               <ChevronRight className="dir" />
             </button>
           </div>
-          <div className="illustration" data-paused={paused}>
-            <Skyline />
-            <button
-              type="button"
-              className="motionToggle"
-              aria-label={
-                paused
-                  ? t('Animer le paysage', 'تشغيل الحركة')
-                  : t('Mettre l’animation en pause', 'إيقاف الحركة مؤقتا')
-              }
-              onClick={() => setPaused(!paused)}
-            >
-              {paused ? <Play /> : <Pause />}
-            </button>
-          </div>
+          <Skyline partners={partners} />
         </div>
       </section>
       <dialog
@@ -171,7 +132,7 @@ export function Home({ reviewer }: { reviewer: boolean }) {
               Icon: ListChecks,
               title: t('Suivez votre dossier', 'تتبّع ملفك'),
               body: t(
-                'Retrouvez le statut et le service retenu dans « Mes réclamations » avec votre référence RAC.',
+                'Retrouvez le statut et le service retenu dans « Mes réclamations » avec la référence du dossier.',
                 'اطّلع على حالة طلبك والمصلحة المعنية في شكاياتي باستخدام مرجع الملف.',
               ),
             },
@@ -198,17 +159,26 @@ export function Home({ reviewer }: { reviewer: boolean }) {
       </dialog>
       <section className="wrap partners">
         <h2>{t('Organismes couverts', 'المؤسسات المعنية')}</h2>
-        <div className="grid">
-          {partners.map(({ name, text, Icon }) => (
-            <a key={name} className="partner" href={reviewer ? '#dashboard' : '#new/' + name}>
-              <span className={'icon ' + name}>
-                <Icon />
+        <div className="agencyGrid">
+          {partners.map(({ name, text, href }) => (
+            <a key={name} className="partner" data-agency={name} href={href}>
+              <span className="agencyLogo">
+                <img
+                  src={logos[name]}
+                  alt={
+                    name === 'SRM'
+                      ? t('SRM Casablanca-Settat', 'الشركة الجهوية متعددة الخدمات الدار البيضاء سطات')
+                      : ''
+                  }
+                />
               </span>
               <div>
-                <h3>{name}</h3>
+                <h3 dir="ltr">{name}</h3>
                 <p>{text}</p>
               </div>
-              <ArrowUpRight className="arrow" />
+              <span className="agencyGo">
+                <ArrowUpRight className="arrow" />
+              </span>
             </a>
           ))}
         </div>
@@ -236,7 +206,7 @@ export function Help() {
     [
       t('Comment suivre mon dossier ?', 'كيف أتتبع ملفي؟'),
       t(
-        'Ouvrez « Mes réclamations » avec le compte utilisé lors du dépôt. Recherchez la référence RAC puis sélectionnez le dossier.',
+        'Ouvrez « Mes réclamations » avec le compte utilisé lors du dépôt. Recherchez la référence de votre dossier puis sélectionnez-le.',
         'افتح شكاياتي بنفس الحساب وابحث عن مرجع الملف.',
       ),
     ],

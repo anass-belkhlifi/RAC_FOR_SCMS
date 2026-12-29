@@ -1,0 +1,566 @@
+/* Chik.ma · accueil */
+.hero {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 78% 60%, #e4f8ff, transparent 52%),
+    linear-gradient(113deg, #fff 1%, #f6faff 39%, #e8f2ff 100%);
+  border-bottom: 1px solid #e2ecf8;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/tiles.svg') right top / 68px 68px;
+  opacity: 0.13;
+  mask-image: linear-gradient(115deg, transparent 52%, #000);
+}
+[dir='rtl'] .hero {
+  background:
+    radial-gradient(ellipse at 22% 60%, #e4f8ff, transparent 52%), linear-gradient(247deg, #fff, #e8f2ff);
+}
+[dir='rtl'] .hero:before {
+  transform: scaleX(-1);
+}
+.heroInner {
+  display: grid;
+  position: relative;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  padding-block: clamp(46px, 5vw, 76px) clamp(38px, 4.3vw, 68px);
+}
+.copy {
+  z-index: 1;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 13px;
+  background: #ffffffbf;
+  border: 1px solid #d6e5fa;
+  box-shadow: 0 2px 5px #133e7005;
+  color: #28486c;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 40px;
+}
+.eyebrow svg {
+  width: 22px;
+  height: auto;
+  border-radius: 3px;
+}
+.hero h1 {
+  margin: 22px 0;
+  font-size: clamp(35px, 4.55vw, 65px);
+  font-weight: 780;
+  line-height: 1.11;
+  color: #0c2147;
+}
+[dir='ltr'] .hero h1 {
+  letter-spacing: -0.059em;
+}
+[dir='rtl'] .hero h1 {
+  line-height: 1.52;
+  margin-block: 10px;
+}
+.hero h1 span {
+  color: #1957df;
+  background: linear-gradient(100deg, #214dec 4%, #1772ea 52%, #009f9a 98%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+}
+@media (forced-colors: active) {
+  .hero h1 span {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+.copy p {
+  font-size: clamp(16px, 1.31vw, 19px);
+  max-width: 26em;
+  line-height: 1.67;
+  color: #485e7d;
+}
+.hero .actions {
+  margin-top: 30px;
+  gap: 12px;
+}
+.hero .btn {
+  height: 54px;
+  border-radius: 14px;
+  font-weight: 630;
+  padding-inline: 21px;
+  gap: 11px;
+}
+.hero .btn:not(.soft),
+.signIn {
+  background: linear-gradient(115deg, #255ffc, #194bdb);
+  box-shadow:
+    0 6px 15px #1b51ed26,
+    inset 0 1px 0 #ffffff38;
+}
+.hero .btn:not(.soft):hover,
+.signIn:hover {
+  box-shadow: 0 8px 24px #124ee53d;
+}
+.hero .soft {
+  border-color: #c5d4eb;
+  box-shadow: 0 3px 8px #253a5908;
+}
+.hero .btn svg {
+  width: 20px;
+  height: 20px;
+}
+.learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #324c70;
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 580;
+}
+.learn svg:first-child {
+  color: var(--blue);
+  width: 21px;
+  height: 21px;
+}
+.learn svg:last-child {
+  width: 14px;
+}
+.learn:hover {
+  color: var(--blue);
+}
+/* Les repères suivent les coordonnées de l’image, y compris en arabe. */
+.illustration {
+  position: relative;
+  width: 110%;
+  margin-inline-start: -3%;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 3/2;
+}
+.panorama {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.routeLine {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  fill: none;
+  stroke: #79acf5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.routeLine path:first-child {
+  stroke-dasharray: 4 7;
+  opacity: 0.7;
+}
+.routeLine path:last-child {
+  stroke-width: 2.6;
+}
+.mapPin {
+  position: absolute;
+  width: clamp(45px, 4.1vw, 60px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  z-index: 1;
+  color: var(--pin);
+}
+.pinSRM {
+  left: 11%;
+  top: 33%;
+  --pin: #1b61ed;
+}
+.pinCNSS {
+  left: 65%;
+  top: 10%;
+  --pin: #009b87;
+}
+.pinONCF {
+  left: 84%;
+  top: 78%;
+  --pin: #ea6b12;
+}
+.mapPin span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 8px 22px #10356426,
+    0 0 0 5px #ffffff61;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.mapPin span::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 8px);
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px;
+}
+.mapPin svg {
+  width: 50%;
+  height: 50%;
+  stroke-width: 2;
+}
+.mapPin bdi {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 5px;
+  padding: 3px 11px;
+  color: white;
+  border-radius: 8px;
+  background: var(--ink);
+  font-size: 13px;
+  transition:
+    opacity 0.18s,
+    translate 0.18s;
+}
+.mapPin:is(:hover, :focus-visible) span {
+  color: white;
+  background: var(--pin);
+  animation-play-state: paused;
+}
+.mapPin:is(:hover, :focus-visible) bdi {
+  opacity: 1;
+  translate: -50% 0;
+}
+.motionToggle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: 2%;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: #546c90;
+  background: #ffffffd9;
+  border: 1px solid #dce7f8;
+}
+.motionToggle:hover {
+  color: var(--blue);
+  background: white;
+}
+.motionToggle svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+@keyframes pinFloat {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes pathTravel {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+.illustration[data-paused='false'] .mapPin span {
+  animation: pinFloat 2.6s ease-in-out infinite alternate;
+}
+.illustration[data-paused='false'] .pinCNSS span {
+  animation-delay: -1.5s;
+}
+.illustration[data-paused='false'] .pinONCF span {
+  animation-delay: -3s;
+}
+.illustration[data-paused='false'] .routeLine path:first-child {
+  animation: pathTravel 14s linear infinite;
+}
+.illustration[data-paused='false'] .mapPin:is(:hover, :focus-visible) span {
+  animation-play-state: paused;
+}
+/* Organismes */
+.partners {
+  padding-block: 42px 62px;
+}
+.partners h2 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  color: #0c2147;
+  line-height: 1.4;
+}
+.agencyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 23px;
+}
+.partner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #dfe7f4;
+  border-radius: 21px;
+  padding: 26px 22px;
+  background: white;
+  box-shadow: 0 6px 22px #182f5609;
+}
+.partner[data-agency='SRM'] {
+  --accent: #076ac1;
+}
+.partner[data-agency='ONCF'] {
+  --accent: #cf6000;
+}
+.partner[data-agency='CNSS'] {
+  --accent: #05559b;
+}
+.agencyLogo {
+  width: 86px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.agencyLogo img {
+  width: 100%;
+  height: 68px;
+  object-fit: contain;
+}
+.partner h3 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  font-weight: 760;
+  width: fit-content;
+}
+.partner p {
+  font-size: 14px;
+  margin-top: 6px;
+  max-width: 20ch;
+  line-height: 1.5;
+}
+.agencyGo {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #435a7b;
+  background: #f3f7fc;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.agencyGo svg {
+  width: 17px;
+  height: 17px;
+}
+[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+.partner:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px #152f6015;
+}
+.partner:is(:hover, :focus-visible) .agencyGo {
+  background: var(--accent);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .partner:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 1160px) {
+  .hero .btn {
+    font-size: 14px;
+    padding-inline: 15px;
+    gap: 8px;
+    height: 50px;
+  }
+  .hero .actions {
+    gap: 10px;
+  }
+  .agencyGrid {
+    gap: 15px;
+  }
+  .partner {
+    padding: 22px 16px;
+    gap: 15px;
+  }
+  .partner p {
+    font-size: 13px;
+  }
+  .agencyLogo {
+    width: 68px;
+  }
+  .agencyGo {
+    top: 12px;
+    inset-inline-end: 12px;
+  }
+}
+@media (min-width: 821px) and (max-width: 1020px) {
+  .heroInner {
+    grid-template-columns: 55% 45%;
+  }
+  .hero .btn {
+    padding-inline: 11px;
+    font-size: 13px;
+    gap: 6px;
+    height: 48px;
+  }
+  .illustration {
+    width: 109%;
+    margin-inline-start: -2%;
+  }
+  .copy p {
+    max-width: 90%;
+  }
+  .partner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .partner p {
+    max-width: 100%;
+  }
+  .pinCNSS bdi {
+    bottom: auto;
+    top: calc(100% + 12px);
+  }
+}
+@media (max-width: 820px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 36px 25px;
+    gap: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 8vw, 54px);
+    margin: 17px 0 18px;
+  }
+  .hero .actions {
+    justify-content: center;
+    margin-top: 22px;
+  }
+  .copy p {
+    margin: auto;
+    max-width: 28em;
+  }
+  .learn {
+    margin-top: 9px;
+  }
+  .illustration {
+    margin-inline: auto;
+    width: min(95%, 510px);
+  }
+  .agencyGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .partners {
+    padding-block: 32px 44px;
+  }
+  .partner {
+    padding: 18px 20px;
+    gap: 20px;
+    border-radius: 17px;
+  }
+  .agencyGo {
+    position: static;
+    margin-inline-start: auto;
+    flex-shrink: 0;
+  }
+  .agencyLogo,
+  .agencyLogo img {
+    height: 58px;
+  }
+  .partner p {
+    max-width: none;
+    margin-top: 3px;
+  }
+  .partner h3 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .heroInner {
+    padding-block: 31px 20px;
+    gap: 14px;
+  }
+  .hero h1 {
+    font-size: 9.85vw;
+  }
+  .hero .actions {
+    display: grid;
+    max-width: 380px;
+    margin-inline: auto;
+    justify-content: stretch;
+  }
+  .hero .btn {
+    height: 49px;
+    font-size: 15px;
+  }
+  .copy p {
+    font-size: 15px;
+    max-width: 95%;
+  }
+  .eyebrow {
+    font-size: 12px;
+    padding: 5px 11px;
+  }
+  .illustration {
+    width: 100%;
+  }
+  .mapPin {
+    width: 40px;
+  }
+  .mapPin span::after {
+    width: 12px;
+    height: 12px;
+    top: calc(100% - 7px);
+  }
+  .motionToggle {
+    inset-inline-end: -1%;
+    bottom: -3%;
+  }
+  .agencyLogo {
+    width: 62px;
+  }
+  .partner {
+    gap: 14px;
+    padding: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .agencyGo {
+    width: 26px;
+    height: 26px;
+  }
+  .partner {
+    gap: 10px;
+    padding: 12px;
+  }
+  .agencyLogo {
+    width: 52px;
+  }
+}

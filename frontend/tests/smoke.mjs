@@ -54,6 +54,19 @@ try {
   await p.goto(base)
   await p.waitForSelector('.hero')
   await snap('home')
+  await p
+    .locator('.panorama, .agencyLogo img')
+    .evaluateAll((images) => Promise.all(images.map((image) => image.decode())))
+  for (const agency of ['SRM', 'ONCF', 'CNSS']) {
+    const link = '#new/' + agency
+    assert.equal(await p.locator('.mapPin[href="' + link + '"]').count(), 1)
+    assert.equal(await p.locator('.partner[href="' + link + '"]').count(), 1)
+  }
+  await p.locator('.pinONCF').click()
+  await p.waitForSelector('.loginAgency[alt="ONCF"]')
+  await snap('agency-login')
+  await p.locator('.brand').click()
+  await p.waitForSelector('.hero')
   await p.locator('.motionToggle').click()
   assert.equal(await p.locator('.illustration').getAttribute('data-paused'), 'true')
   await p.locator('.motionToggle').click()
@@ -111,6 +124,12 @@ try {
   await p.waitForSelector('.row')
   await p.setViewportSize({ width: 1280, height: 800 })
   await snap('dashboard')
+  await p.locator('.brand').click()
+  await p.locator('.partner[data-agency="SRM"]').click()
+  await p.waitForSelector('.agencyHint')
+  assert.equal(await p.locator('.agencyHint strong').innerText(), 'SRM')
+  await p.locator('.back').click()
+  await p.waitForSelector('.row')
   await p.locator('.stats button').nth(1).click()
   await p.waitForSelector('.empty')
   await p.locator('.stats button').nth(2).click()
